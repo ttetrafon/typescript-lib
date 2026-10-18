@@ -1,10 +1,11 @@
-export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
+export type LogLevel = 'debug' | 'info' | 'warn' | 'error' | 'none';
 
 const LOG_LEVEL_PRIORITY: Record<LogLevel, number> = {
   debug: 0,
   info: 1,
   warn: 2,
   error: 3,
+  none: 4,
 };
 
 export class Logger {
@@ -17,7 +18,7 @@ export class Logger {
 
   public static getInstance(): Logger {
     if (!Logger.#instance) {
-      Logger.#instance = new Logger('info');
+      Logger.#instance = new Logger('error');
     }
 
     return Logger.#instance;
