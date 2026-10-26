@@ -1,0 +1,1 @@
+export const SERVER_MISCONFIGURATION: string = "Server not configured properly; cannot proceed.";
