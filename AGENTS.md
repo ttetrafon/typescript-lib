@@ -20,7 +20,7 @@
 | `data/datetime.ts`         | `toDateKey`, `fromDateKey`, `todayKey`, `formatDayLabel`, `formatMonthLabel`                       | Local-date helpers using `YYYY-MM-DD` keys                                                 |
 | `meta/comparisons.ts`      | `compareObjects`, `countOccurrencesInString`                                                       | Comparison/counting helpers                                                                |
 | `security/uuid.ts`         | `uuidv4`                                                                                           | UUID v4 generation                                                                         |
-| `types/authentication.ts`  | `AccessToken`, `JWTPayload`, `SessionInfo`, `CreateSessionResult`, `RefreshResult`, `VerifyResult` | Shared auth shapes (DPoP-bound JWTs, sessions, refresh)                                    |
+| `types/authentication.ts`  | `AccessToken`, `JWTPayload`, `DpopJWTPayload`, `SessionTokenInfo`, `SessionInfo`, `CreateSessionResult`, `RefreshResult`, `VerifyResult` | Shared auth shapes (generic and DPoP-bound JWTs, sessions, refresh)                                    |
 | `types/user.ts`            | `User`, `LoginRequest`, `LoginResponse`, `LogoutResponse`, `visitor`                               | Shared user/login shapes and the default anonymous user                                    |
 | `icons/googleIconSvgs.tsx` | `svgs`, `SvgName`                                                                                  | A small map of Material icon names to SVG **path data** (57 icons), for inline `<svg>` use |
 | `language/details.ts`      | `SERVER_MISCONFIGURATION`                                                                          | Shared message strings                                                                     |
@@ -74,7 +74,7 @@ formatMonthLabel(date);      // e.g. "November 2026" (locale of the runtime)
 
 ### Types
 
-`types/authentication.ts` and `types/user.ts` are shared contracts between the front end and the API. Change them only together with both sides. Result types are discriminated unions on `ok` (check `result.ok` before reading other fields); `JWTPayload.cnf.jkt` binds a token to a DPoP key thumbprint (RFC 7800 / RFC 9449). `visitor` is the id `-1` anonymous user.
+`types/authentication.ts` and `types/user.ts` are shared contracts between the front end and the API. Change them only together with both sides. Result types are discriminated unions on `ok` (check `result.ok` before reading other fields); `JWTPayload` is the generic claim set (password/cookie setups); `DpopJWTPayload` adds `sid` and `cnf.jkt`, which binds a token to a DPoP key thumbprint (RFC 7800 / RFC 9449). `visitor` is the id `-1` anonymous user.
 
 ## Pitfalls
 
